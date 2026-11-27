@@ -211,7 +211,8 @@ def synthesize(
             sims_disagg_rsd = sims_disagg_rsd.apply(
                 lambda x: disaggregate(x, cnt_col="count", id_col="h_id").drop(
                     "count", axis=1
-                )
+                ),
+                include_groups=False
             )
             sims_disagg_rsd = sims_disagg_rsd.reset_index().drop("level_1", axis=1)
 
