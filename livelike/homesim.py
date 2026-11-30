@@ -212,7 +212,7 @@ def synthesize(
                 lambda x: disaggregate(x, cnt_col="count", id_col="h_id").drop(
                     "count", axis=1
                 ),
-                include_groups=False
+                include_groups=False,
             )
             sims_disagg_rsd = sims_disagg_rsd.reset_index().drop("level_1", axis=1)
 
@@ -249,8 +249,8 @@ def synthesize(
 
             else:
                 raise ValueError(
-                        "Argument ``disaggregate_level`` must be one of: "
-                        "``'residence'``, ``'person'``."
+                    "Argument ``disaggregate_level`` must be one of: "
+                    "``'residence'``, ``'person'``."
                 )
 
     else:
