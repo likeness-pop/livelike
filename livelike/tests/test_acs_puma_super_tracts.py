@@ -37,7 +37,7 @@ def test_puma_super_tract(method, layer):
     observed = pup.geo
 
     # drop new ``STGEOMETRY_Length', 'STGEOMETRY_Area`` columns
-    observed = observed.drop(columns=['STGEOMETRY_Length', 'STGEOMETRY_Area'])
+    observed = observed.drop(columns=["STGEOMETRY_Length", "STGEOMETRY_Area"])
 
     # see GH#162
     assert_geodataframe_equal(
