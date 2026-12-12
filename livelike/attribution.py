@@ -40,9 +40,12 @@ def build_attributes(
             "to retain these in ``puma``."
         )
 
-    pums = getattr(puma, f"est_{level}")
+    pums = getattr(puma, f"est_{level}").copy()
+    # rename index for consistency with `homesim.synthesize()`
+    pums = pums.rename_axis(index="pums_id")
     if level == "person":
-        pums = pums.reset_index().set_index(["SERIALNO", "SPORDER"])
+        pums["SPORDER"] = pums["SPORDER"].astype("str").str.zfill(2)
+        pums = pums.reset_index().set_index(["pums_id", "SPORDER"])
 
     atts = pd.concat([getattr(_attribution, v)(pums) for v in variables], axis=1)
     return atts
