@@ -32,6 +32,7 @@ from .attribution import (
     build_attributes,
 )
 from .config import (
+    _attribution_constraints,
     cmd_api_request_limit,
     constraints,
     geo_levels,

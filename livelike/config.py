@@ -487,3 +487,37 @@ geo_levels = {
 
 # Census Microdata API request limit
 cmd_api_request_limit = 50
+
+# constraint requirements for attribution methods
+# in ``livelike._attribution``
+_attribution_constraints = {
+    "age" : {"demographic" : ["sex_age"]},
+    "class_of_worker" : {"worker" : ["sexcw"]},
+    "commute_drive_type" : {"mobility" : ["veh_occ"]},
+    "commute_mode" : {"mobility" : ["travel"]},
+    "commute_time_m" : {"mobility" : ["commute"]},
+    "dwelling_type" : {"housing" : ["units"]},
+    "edu_attainment" : {"social" : ["edu_attainment"]},
+    "employment_status" : {"worker" : ["emp_stat"]},
+    "grade" : {"student" : ["grade"]},
+    "household_income" : {"economic" : ["hhinc"]},
+    "hours_worked" : {"worker" : ["worked"]},
+    "house_heating_fuel" : {"housing" : ["hhf"]},
+    "household_size" : {"demographic" : ["hhtype_hhsize"]},
+    "household_type" : {"demographic" : ["hhtype_hhsize"]},
+    "housing_costs_pct_income" : {"housing" : ["owncost", "rentcost"]},
+    "hispanic_latino" : {"social" : ["hsplat"]},
+    "income_to_poverty_ratio" : {"economic" : ["ipr"]},
+    "industry" : {"worker" : ["sexnaics"]},
+    "living_arrangement" : {"demographic" : ["hhtype"]},
+    "mortgage" : {"housing" : ["owncost"]},
+    "occupation" : {"worker" : ["sexocc"]},
+    "race" : {"social" : ["race"]},
+    "residence_type__person" : {"universe" : ["group_quarters_pop"]},
+    "residence_type__household" : {"universe" : ["housing_units", "occhu"]},
+    "school_type" : {"student" : ["school"]},
+    "sex" : {"demographic" : ["sex_age"]},
+    "tenure" : {"mobility" : ["tenure_vehicles"]},
+    "vehicles_available" : {"mobility" : ["tenure_vehicles"]},
+    "year_dwelling_built" : {"housing" : ["year_built"]},
+}
