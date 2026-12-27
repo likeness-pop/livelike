@@ -15,12 +15,27 @@ class SynthPop:
             fips, 
             year, 
             atts, 
+            zone="bg",
+            nsim=1,
             cache=True, 
             key=''
         ):
         self.fips = fips
         self.year = year
         self.atts = atts
+
+        valid_zone = ["bg", "trt"]
+        if zone not in valid_zone:
+            raise ValueError(
+                f"Argument ``zone`` must be one of : {valid_zone}."
+            )
+        self.zone = zone
+
+        if nsim > 1:
+            raise NotImplementedError(
+                "Only ``nsim==1` is currently supported."
+            )
+        self.nsim = nsim
 
         # constraint selection 
         self.cst = {
@@ -34,7 +49,48 @@ class SynthPop:
             )
 
         elif len(self.fips) == 1:
-            ...
+            self.fips = self.fips[0]
+            
+            # ACS PUMA instance
+            self.puma = acs.puma(
+                self.fips, 
+                year=self.year, 
+                constraints_selection=self.cst, 
+                censusapikey=key, 
+                keep_intermediates=True, 
+                cache=cache
+            )
+
+            # Make + solve P-MEDM problem
+            self.pmd = PMEDM(
+                self.puma.year,
+                self.puma.est_ind.index,
+                self.puma.wt,
+                self.puma.est_ind,
+                self.puma.est_g1,
+                self.puma.est_g2,
+                self.puma.se_g1,
+                self.puma.se_g2,
+            )
+            self.pmd.solve()
+
+            # Get P-MEDM diagnostics
+            self.pmedm_diagnostics = diagnostics.moe_fit_rate(
+                self.puma.est_ind, 
+                self.puma.est_g2, 
+                self.puma.se_g2, 
+                self.pmd.almat
+            )             
+
+            # # Population synthesis
+            # hs = homesim.synthesize(
+            #     self.pmd.almat,
+            #     self.puma.est_ind,
+            #     self.puma.est_g2,
+            #     self.puma.sporder,
+            #     random_state=int(self.puma.fips),
+            #     # nsim=1,
+            # )            
 
         else:
             raise ValueError(
