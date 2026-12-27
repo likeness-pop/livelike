@@ -521,3 +521,39 @@ _attribution_constraints = {
     "vehicles_available" : {"mobility" : ["tenure_vehicles"]},
     "year_dwelling_built" : {"housing" : ["year_built"]},
 }
+
+_attribution_level = {
+    "person" : [
+        "age",
+        "class_of_worker",
+        "commute_drive_type",
+        "commute_mode",
+        "commute_time_m",
+        "edu_attainment",
+        "employment_status",
+        "grade",
+        "hispanic_latino",
+        "hours_worked",
+        "income_to_poverty_ratio",
+        "industry",
+        "occupation",
+        "race",
+        "residence_type__person",
+        "school_type",
+        "sex",
+    ],
+    "residence" : [
+        "dwelling_type",
+        "house_heating_fuel",
+        "household_income",
+        "household_size",
+        "household_type",
+        "housing_costs_pct_income",
+        "living_arrangement",
+        "mortgage",
+        "residence_type__household",
+        "tenure",
+        "vehicles_available",
+        "year_dwelling_built",
+    ]
+}
